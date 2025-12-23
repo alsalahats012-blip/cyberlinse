@@ -2,16 +2,18 @@ import { Link, useLocation } from "wouter";
 import { Shield, BarChart3, Search, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/use-language";
 
 export function Navigation() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   const navItems = [
-    { href: "/", label: "Home", icon: null },
-    { href: "/attacks", label: "Attack Library", icon: Shield },
-    { href: "/statistics", label: "Visual Data", icon: BarChart3 },
-    { href: "/scanner", label: "Link Scanner", icon: Search },
+    { href: "/", label: t("nav.home"), icon: null },
+    { href: "/attacks", label: t("nav.attacks"), icon: Shield },
+    { href: "/statistics", label: t("nav.statistics"), icon: BarChart3 },
+    { href: "/scanner", label: t("nav.scanner"), icon: Search },
   ];
 
   return (
@@ -42,15 +44,33 @@ export function Navigation() {
                 {item.label}
               </Link>
             ))}
+            {/* Language Toggle */}
+            <button
+              onClick={() => setLanguage(language === "en" ? "ar" : "en")}
+              className="ml-4 px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-all duration-200"
+              data-testid="button-language-toggle"
+              title={language === "en" ? "Switch to Arabic" : "Switch to English"}
+            >
+              {language === "en" ? "العربية" : "English"}
+            </button>
           </nav>
 
           {/* Mobile Menu Button */}
-          <button 
-            className="md:hidden p-2 text-muted-foreground hover:text-foreground"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="md:hidden flex items-center gap-2">
+            <button
+              onClick={() => setLanguage(language === "en" ? "ar" : "en")}
+              className="p-2 text-muted-foreground hover:text-foreground"
+              data-testid="button-language-toggle-mobile"
+            >
+              {language === "en" ? "عربي" : "EN"}
+            </button>
+            <button 
+              className="p-2 text-muted-foreground hover:text-foreground"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
