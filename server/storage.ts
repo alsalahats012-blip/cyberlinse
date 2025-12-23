@@ -1,38 +1,41 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { db } from "./db";
+import { attacks, statistics, linkScans, type InsertLinkScan, type Attack, type Statistic } from "@shared/schema";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // Attacks
+  getAttacks(): Promise<Attack[]>;
+  getAttackBySlug(slug: string): Promise<Attack | undefined>;
+  
+  // Statistics
+  getStatistics(): Promise<Statistic[]>;
+  
+  // Link Scanning
+  createLinkScan(scan: InsertLinkScan): Promise<void>;
+  getRecentScans(): Promise<any[]>; // Just for recent history if needed
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class DatabaseStorage implements IStorage {
+  async getAttacks(): Promise<Attack[]> {
+    return await db.select().from(attacks);
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getAttackBySlug(slug: string): Promise<Attack | undefined> {
+    const [attack] = await db.select().from(attacks).where(eq(attacks.slug, slug));
+    return attack;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async getStatistics(): Promise<Statistic[]> {
+    return await db.select().from(statistics);
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async createLinkScan(scan: InsertLinkScan): Promise<void> {
+    await db.insert(linkScans).values(scan);
+  }
+
+  async getRecentScans(): Promise<any[]> {
+    return await db.select().from(linkScans).orderBy(desc(linkScans.scannedAt)).limit(5);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
