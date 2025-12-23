@@ -1,0 +1,109 @@
+Full Language Translation Fix
+
+The website content is currently written entirely in English.
+
+A language switch button (EN / AR) already exists, but it only translates section titles, not the full content.
+
+✅ Required Action:
+
+Implement full-content translation from English to Arabic.
+
+When the user switches to Arabic, ALL content must be translated, including:
+
+Paragraphs
+
+Descriptions
+
+Bullet points
+
+Warnings and tips
+
+Ensure the Arabic translation is:
+
+Clear
+
+Formal but simple
+
+Suitable for non-technical users
+
+Appropriate for academic submission
+
+2️⃣ Statistics & Visual Studies Section Enhancement
+
+The Statistics & Visual Studies section is currently empty or lacks meaningful visuals.
+
+✅ Required Action:
+
+Add clear and informative visual elements, such as:
+
+Bar charts
+
+Pie charts
+
+Line graphs
+
+Infographics
+
+The visuals must explain:
+
+How people are commonly exposed to cyberattacks.
+
+The most frequent types of cyber threats.
+
+The overall level of cyber threat worldwide.
+
+📊 Visual Data Categories:
+
+Global Cybercrime Statistics
+
+Arab World Cybercrime Statistics
+
+Jordan-Specific Cybercrime Statistics
+
+Each visual must include:
+
+A short explanatory caption.
+
+A clear title.
+
+Logical, easy-to-understand data representation.
+
+The data should be realistic and based on credible cybersecurity reports.
+
+3️⃣ Logo & Branding Update
+
+The current logo needs improvement to better represent the project identity.
+
+✅ Required Action:
+
+Redesign the Cyber Lens logo to visually reflect:
+
+Investigation
+
+Cybersecurity
+
+Awareness
+
+The logo should include:
+
+A lens / magnifying glass element (symbolizing analysis and investigation).
+
+A modern, clean, and professional look.
+
+The logo must be suitable for:
+
+A university project
+
+A cybersecurity awareness platform
+
+Avoid overly complex or aggressive hacking-style visuals.
+
+4️⃣ General Quality Improvements
+
+Maintain a clean, organized layout.
+
+Ensure consistency between English and Arabic versions.
+
+The focus must remain on awareness, prevention, and education, not offensive security.
+
+The final result should be ready for academic evaluation.
