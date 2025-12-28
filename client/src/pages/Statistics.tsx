@@ -6,10 +6,12 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/hooks/use-language";
 
 const COLORS = ['#3b82f6', '#06b6d4', '#8b5cf6', '#ef4444', '#10b981'];
 
 export default function Statistics() {
+  const { t } = useLanguage();
   const { data: stats, isLoading } = useStatistics();
   const [region, setRegion] = useState("global");
 
@@ -19,14 +21,14 @@ export default function Statistics() {
     <div className="min-h-screen py-12">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
-          <h1 className="text-4xl font-display font-bold text-white mb-4">Cyber Threat Intelligence</h1>
-          <p className="text-muted-foreground text-lg">Visualizing the landscape of digital threats across regions.</p>
+          <h1 className="text-4xl font-display font-bold text-white mb-4">{t("statistics.title")}</h1>
+          <p className="text-muted-foreground text-lg">{t("statistics.subtitle")}</p>
         </div>
 
         <Tabs defaultValue="global" className="w-full mb-12" onValueChange={setRegion}>
           <div className="flex items-center justify-between mb-8">
             <TabsList className="bg-secondary/50 border border-border">
-              <TabsTrigger value="global" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Global</TabsTrigger>
+              <TabsTrigger value="global" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">{t("statistics.global")}</TabsTrigger>
               <TabsTrigger value="arab" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Arab Region</TabsTrigger>
               <TabsTrigger value="jordan" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">Jordan</TabsTrigger>
             </TabsList>

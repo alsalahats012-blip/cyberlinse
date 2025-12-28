@@ -4,11 +4,15 @@ import { ArrowLeft, ShieldCheck, AlertTriangle, Phone, Activity } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/hooks/use-language";
+import { getTranslatedAttack } from "@/lib/attack-translations";
 
 export default function AttackDetail() {
+  const { t, language } = useLanguage();
   const [match, params] = useRoute("/attacks/:slug");
   const slug = params?.slug || "";
   const { data: attack, isLoading } = useAttack(slug);
+  const translated = getTranslatedAttack(slug, language as "en" | "ar");
 
   if (isLoading) return <DetailSkeleton />;
   if (!attack) return <NotFound />;
@@ -18,7 +22,7 @@ export default function AttackDetail() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <Link href="/attacks">
           <Button variant="ghost" className="mb-8 pl-0 hover:pl-2 transition-all text-muted-foreground hover:text-white">
-            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Library
+            <ArrowLeft className="mr-2 h-4 w-4" /> {t("nav.attacks")}
           </Button>
         </Link>
 
@@ -30,22 +34,22 @@ export default function AttackDetail() {
               animate={{ opacity: 1, y: 0 }}
             >
               <h1 className="text-4xl md:text-6xl font-display font-bold text-white mb-6">
-                {attack.title}
+                {translated?.title || attack?.title}
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed border-l-4 border-primary pl-6 py-2">
-                {attack.fullDescription}
+                {translated?.fullDescription || attack?.fullDescription}
               </p>
             </motion.div>
 
-            <Section title="Mechanism: How it Works" icon={Activity}>
+            <Section title={translated?.mechanism ? t("attack.mechanism") : "Mechanism: How it Works"} icon={Activity}>
               <div className="prose prose-invert max-w-none text-muted-foreground">
-                <p className="whitespace-pre-line">{attack.mechanism}</p>
+                <p className="whitespace-pre-line">{translated?.mechanism || attack?.mechanism}</p>
               </div>
             </Section>
 
-            <Section title="Warning Signs" icon={AlertTriangle}>
+            <Section title={translated?.signs ? t("attack.signs") : "Warning Signs"} icon={AlertTriangle}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {attack.signs.map((sign, i) => (
+                {(translated?.signs || attack?.signs || []).map((sign, i) => (
                   <div key={i} className="bg-secondary/30 p-4 rounded-xl border border-border/50 flex gap-3">
                     <div className="h-2 w-2 mt-2 rounded-full bg-accent flex-shrink-0" />
                     <p className="text-sm">{sign}</p>
@@ -54,9 +58,9 @@ export default function AttackDetail() {
               </div>
             </Section>
 
-            <Section title="Prevention & Defense" icon={ShieldCheck}>
+            <Section title={translated?.prevention ? t("attack.prevention") : "Prevention & Defense"} icon={ShieldCheck}>
               <div className="space-y-4">
-                {attack.prevention.map((step, i) => (
+                {(translated?.prevention || attack?.prevention || []).map((step, i) => (
                   <div key={i} className="flex gap-4 items-start bg-green-900/10 border border-green-900/30 p-4 rounded-xl">
                     <div className="h-6 w-6 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center text-xs font-bold flex-shrink-0">
                       {i + 1}
@@ -96,7 +100,7 @@ export default function AttackDetail() {
               <div className="bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20 rounded-2xl p-6">
                 <h3 className="text-lg font-bold text-white mb-2">Check a Suspicious Link?</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Received a strange link related to {attack.title}? Scan it now to be safe.
+                  {t("attack.check.title")} {attack.title}? Scan it now to be safe.
                 </p>
                 <Link href="/scanner">
                   <Button className="w-full">Go to Scanner</Button>

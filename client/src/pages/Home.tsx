@@ -2,8 +2,11 @@ import { Link } from "wouter";
 import { Shield, Lock, Eye, ArrowRight, Activity, Globe } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/hooks/use-language";
 
 export default function Home() {
+  const { t } = useLanguage();
+  
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
@@ -24,31 +27,30 @@ export default function Home() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                 </span>
-                Cyber Awareness Platform
+                {t("home.badge")}
               </div>
               
               <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
-                See the unseen <br />
+                {t("home.hero.title")} <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-                  Cyber Threats
+                  {t("home.hero.highlight")}
                 </span>
               </h1>
               
               <p className="text-xl text-muted-foreground mb-8 max-w-2xl leading-relaxed">
-                Understand the mechanics of cybercrime, visualize real-time threats, 
-                and learn how to protect your digital identity. Knowledge is your best firewall.
+                {t("home.hero.description")}
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/attacks">
                   <Button size="lg" className="h-12 px-8 text-base bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] transition-all">
-                    Explore Attacks
+                    {t("home.explore")}
                   </Button>
                 </Link>
                 <Link href="/scanner">
                   <Button variant="outline" size="lg" className="h-12 px-8 text-base bg-transparent border-primary/30 hover:bg-primary/5 text-primary">
                     <Eye className="mr-2 h-4 w-4" />
-                    Scan a Link
+                    {t("home.scan")}
                   </Button>
                 </Link>
               </div>
@@ -63,22 +65,22 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <FeatureCard 
               icon={Lock}
-              title="Attack Library"
-              description="Comprehensive database of cyber threats including Phishing, DDoS, and Malware. Learn how they work."
+              title={t("home.feature1.title")}
+              description={t("home.feature1.desc")}
               link="/attacks"
               delay={0.1}
             />
             <FeatureCard 
               icon={Activity}
-              title="Visual Analytics"
-              description="Interactive charts showing global and regional cybercrime trends. Understand the scale of the threat."
+              title={t("home.feature2.title")}
+              description={t("home.feature2.desc")}
               link="/statistics"
               delay={0.2}
             />
             <FeatureCard 
               icon={Shield}
-              title="Threat Scanner"
-              description="Analyze suspicious links instantly. Get AI-powered safety tips and risk assessments."
+              title={t("home.feature3.title")}
+              description={t("home.feature3.desc")}
               link="/scanner"
               delay={0.3}
             />
@@ -98,7 +100,7 @@ export default function Home() {
                 transition={{ duration: 0.5 }}
               >
                 <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
-                  Why Cyber Awareness Matters?
+                  {t("home.why.title")}
                 </h2>
                 <div className="space-y-6">
                   <div className="flex gap-4">
@@ -106,8 +108,8 @@ export default function Home() {
                       <Globe className="h-6 w-6" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-white mb-2">Global Impact</h3>
-                      <p className="text-muted-foreground">Cybercrime cost the global economy over $6 trillion in 2021. It's not just an IT problem, it's a societal one.</p>
+                      <h3 className="text-xl font-semibold text-white mb-2">{t("home.why.global")}</h3>
+                      <p className="text-muted-foreground">{t("home.why.global.desc")}</p>
                     </div>
                   </div>
                   <div className="flex gap-4">
@@ -115,8 +117,8 @@ export default function Home() {
                       <Lock className="h-6 w-6" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-white mb-2">Personal Security</h3>
-                      <p className="text-muted-foreground">Identity theft and financial fraud can devastate individuals. 95% of cybersecurity breaches are caused by human error.</p>
+                      <h3 className="text-xl font-semibold text-white mb-2">{t("home.why.security")}</h3>
+                      <p className="text-muted-foreground">{t("home.why.security.desc")}</p>
                     </div>
                   </div>
                 </div>

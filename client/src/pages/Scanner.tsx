@@ -5,8 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Loader2, ShieldCheck, AlertTriangle, Search, Info } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/use-language";
 
 export default function Scanner() {
+  const { t } = useLanguage();
   const [url, setUrl] = useState("");
   const { mutate, isPending, data, error, reset } = useScanLink();
 
@@ -29,9 +31,9 @@ export default function Scanner() {
           <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent mb-6 shadow-lg shadow-primary/25">
             <Search className="h-8 w-8 text-white" />
           </div>
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">Link Scanner</h1>
+          <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">{t("scanner.title")}</h1>
           <p className="text-muted-foreground text-lg">
-            Paste a URL to check for potential threats using our heuristic analysis engine.
+            {t("scanner.subtitle")}
           </p>
         </div>
 
@@ -40,7 +42,7 @@ export default function Scanner() {
           <form onSubmit={handleScan} className="flex flex-col sm:flex-row gap-2">
             <Input
               type="url"
-              placeholder="https://example.com"
+              placeholder={t("scanner.input")}
               className="flex-grow h-14 bg-background border-none focus-visible:ring-0 px-6 text-lg font-mono"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
@@ -55,10 +57,10 @@ export default function Scanner() {
             >
               {isPending ? (
                 <>
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Scanning...
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" /> {t("scanner.button")}...
                 </>
               ) : (
-                "Scan Now"
+                t("scanner.button")
               )}
             </Button>
           </form>

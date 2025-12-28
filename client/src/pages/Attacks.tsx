@@ -5,6 +5,7 @@ import { Search, ShieldAlert, Mail, Globe, Wifi, Key, Server, FileCode, Users } 
 import { useAttacks } from "@/hooks/use-attacks";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useLanguage } from "@/hooks/use-language";
 
 // Map icons string to components
 const iconMap: Record<string, any> = {
@@ -20,6 +21,7 @@ const iconMap: Record<string, any> = {
 
 export default function Attacks() {
   const { data: attacks, isLoading } = useAttacks();
+  const { t } = useLanguage();
   const [search, setSearch] = useState("");
 
   const filteredAttacks = attacks?.filter(attack => 
@@ -34,16 +36,16 @@ export default function Attacks() {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
-            Cyber Attack Library
+            {t("attacks.title")}
           </h1>
           <p className="text-muted-foreground text-lg mb-8">
-            Explore the most common cyber threats. Understand how they work, recognize the signs, and learn how to defend yourself.
+            {t("attacks.subtitle")}
           </p>
           
           <div className="relative max-w-md mx-auto">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input 
-              placeholder="Search attacks (e.g. Phishing, Malware)..." 
+              placeholder={t("attacks.search")}
               className="pl-10 h-12 bg-secondary/50 border-border focus:border-primary/50 text-lg rounded-xl"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -79,7 +81,7 @@ export default function Attacks() {
                             <Icon className="h-6 w-6" />
                           </div>
                           <div className="px-3 py-1 rounded-full bg-secondary text-xs font-mono text-muted-foreground">
-                            THREAT
+                            {t("attacks.threat")}
                           </div>
                         </div>
                         
@@ -92,7 +94,7 @@ export default function Attacks() {
                         </p>
                         
                         <div className="mt-auto pt-6 border-t border-border/50 flex items-center justify-between text-sm">
-                          <span className="text-muted-foreground group-hover:text-foreground transition-colors">Read detailed analysis</span>
+                          <span className="text-muted-foreground group-hover:text-foreground transition-colors">{t("attacks.read")}</span>
                           <div className="h-8 w-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

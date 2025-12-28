@@ -1,6 +1,9 @@
 import { Shield } from "lucide-react";
+import { useLanguage } from "@/hooks/use-language";
 
 export function Footer() {
+  const { t } = useLanguage();
+  
   return (
     <footer className="border-t border-border/50 bg-secondary/20 py-12 mt-auto">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,11 +20,11 @@ export function Footer() {
           </div>
           
           <div>
-            <h3 className="text-white font-semibold mb-4">Quick Links</h3>
+            <h3 className="text-white font-semibold mb-4">{t("nav.attacks")}</h3>
             <ul className="space-y-2 text-muted-foreground">
-              <li><a href="/attacks" className="hover:text-primary transition-colors">Attack Library</a></li>
-              <li><a href="/statistics" className="hover:text-primary transition-colors">Global Statistics</a></li>
-              <li><a href="/scanner" className="hover:text-primary transition-colors">Link Scanner</a></li>
+              <li><a href="/attacks" className="hover:text-primary transition-colors">{t("nav.attacks")}</a></li>
+              <li><a href="/statistics" className="hover:text-primary transition-colors">{t("nav.statistics")}</a></li>
+              <li><a href="/scanner" className="hover:text-primary transition-colors">{t("nav.scanner")}</a></li>
             </ul>
           </div>
           
@@ -36,7 +39,7 @@ export function Footer() {
         </div>
         
         <div className="border-t border-border/50 mt-12 pt-8 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} CyberLens. Educational purposes only.
+          {t("footer.copyright")}
         </div>
       </div>
     </footer>
