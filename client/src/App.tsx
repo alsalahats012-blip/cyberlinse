@@ -13,6 +13,7 @@ import Home from "@/pages/Home";
 import Attacks from "@/pages/Attacks";
 import AttackDetail from "@/pages/AttackDetail";
 import Statistics from "@/pages/Statistics";
+import VisualData from "@/pages/VisualData";
 import Scanner from "@/pages/Scanner";
 import NotFound from "@/pages/NotFound";
 
@@ -35,6 +36,7 @@ function Router() {
           <Route path="/attacks" component={Attacks} />
           <Route path="/attacks/:slug" component={AttackDetail} />
           <Route path="/statistics" component={Statistics} />
+          <Route path="/visual-data" component={VisualData} />
           <Route path="/scanner" component={Scanner} />
           <Route component={NotFound} />
         </Switch>

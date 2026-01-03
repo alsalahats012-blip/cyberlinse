@@ -13,6 +13,7 @@ export function Navigation() {
     { href: "/", label: t("nav.home"), icon: null },
     { href: "/attacks", label: t("nav.attacks"), icon: Shield },
     { href: "/statistics", label: t("nav.statistics"), icon: BarChart3 },
+    { href: "/visual-data", label: "Visual Data", icon: BarChart3 },
     { href: "/scanner", label: t("nav.scanner"), icon: Search },
   ];
 
